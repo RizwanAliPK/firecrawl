@@ -1,0 +1,19 @@
+name: docs-kb-tests
+on:
+  push:
+    branches: ["ci/docs-kb-tests"]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and run offline tests
+        working-directory: examples/python-docs-markdown-kb
+        run: |
+          python -m py_compile crawl_docs.py test_crawl_docs.py
+          python -m unittest test_crawl_docs -v
+          python crawl_docs.py https://docs.example.com --dry-run
